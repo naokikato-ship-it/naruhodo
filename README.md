@@ -1,8 +1,8 @@
-<p align="center">
-  <img src="./assets/before-after.png" alt="Claude Code に同じ依頼を送って作ったページ。左はスキルなし、右は naruhodo を使ったもの" width="900">
-</p>
+<h1 align="center"><ruby>/naruhodo<rp>（</rp><rt>なるほど</rt><rp>）</rp></ruby></h1>
 
-# naruhodo（なるほど）
+<p align="center">
+  <img src="./assets/before-after.ja.png" alt="Claude Code に同じ依頼を送って作ったページの、同じ話をしている所。左のスキルなしは文章のカード、右の naruhodo は AI ごとに違う図" width="900">
+</p>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
@@ -10,27 +10,29 @@
 
 AI に「〜を説明するページを作って」と頼むと、手順の説明や表が縦に並んだ、文章の多いページになりがちです。naruhodo は開いた瞬間に「なるほど」と分かる、図解が主役のページを作らせるスキルです。
 
-上の画像は Claude Code に同じ依頼「ChatGPT・Claude・Gemini の違いを、知らない人に説明するページを HTML で作って」を送ってできた 2 つのページです。左はスキルなし、右は頭に `/naruhodo` を付けて送ったものです。どちらも CLAUDE.md・メモリ・設定が空の Claude Code で、モデルは Opus 5.5、エフォートは高です。
+上の画像は Claude Code に同じ依頼「ChatGPT・Claude・Gemini の違いを、知らない人に説明するページを HTML で作って。」を送ってできた 2 つのページから、同じ話をしている所を切り出したものです。右は頭に `/naruhodo` を付けて送りました。
+
+同じページのほかの所では、こんなことをしています。
+
+<p align="center">
+  <img src="./assets/inside.ja.png" alt="naruhodo が作ったページの一部。実際の画面に番号と枠を付けた図、会社の年表、公式の値で作った料金表" width="900">
+</p>
 
 | | スキルなし | naruhodo |
 |---|---:|---:|
-| 図・グラフ | 0 | 4 |
-| 本物の素材（公式のロゴ・サービスの画面） | 0 | 5 |
-| 出典リンク | 0 | 15 |
-| 文字数 | 2,356 | 1,830 |
-| 作るのにかかった時間 | 1 分 57 秒 | 10 分 31 秒 |
+| 図・グラフ | 0 | 5 |
+| 実際の画面のスクショ | 0 | 3 |
+| リンク（出典など） | 3 | 20 |
+| 文字数 | 3,270 | 3,121 |
+| 作るのにかかった時間 | 2 分 21 秒 | 16 分 27 秒 |
 
-naruhodo は素材を集めて画面を確かめる分、時間が長くかかります。図・グラフの数は目で数えた値です。
-
-同じ「3 つの会社のちがい」を説明している所を並べると、次のようになります。
-
-<p align="center">
-  <img src="./assets/same-topic.png" alt="同じ話の所を並べたもの。左は文章のカード、右は会社の年表と利用者数の図" width="720">
-</p>
+naruhodo は素材を集めて画面を確かめる分、時間が長くかかります。
 
 <details>
-<summary>ページ全体を見る</summary>
-<p align="center"><img src="./assets/full-page.jpg" alt="2 つのページの全体" width="800"></p>
+<summary>比べ方</summary>
+
+どちらも個人の CLAUDE.md・メモリ・設定を読ませない Claude Code で、モデルは Opus 5.5、エフォートは高です（2026 年 12 月 12 日）。仕上がりは毎回変わります。naruhodo は 4 回作らせた中から 1 つを選び、スキルなしは 1 回目をそのまま使いました。図・グラフの数は目で数えた値です。
+
 </details>
 
 ## naruhodo が AI にやらせること

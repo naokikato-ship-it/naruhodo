@@ -1,8 +1,8 @@
-<p align="center">
-  <img src="./assets/before-after.png" alt="Two pages Claude Code made from the same request. Left: no skill. Right: with naruhodo." width="900">
-</p>
+<h1 align="center"><ruby>/naruhodo<rp> (</rp><rt>なるほど</rt><rp>)</rp></ruby></h1>
 
-# naruhodo
+<p align="center">
+  <img src="./assets/before-after.en.png" alt="The same topic on two pages Claude Code made from the same request. Left, no skill: cards full of text. Right, naruhodo: a Venn diagram." width="900">
+</p>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
@@ -10,23 +10,30 @@
 
 Ask an AI to "make a page that explains X" and you usually get a long column of steps, tables and paragraphs. naruhodo is a skill that makes the agent build an explainer page where diagrams do the talking, so readers get it at a glance. *Naruhodo* is Japanese for "I see!"
 
-The image above shows two pages Claude Code made from the same request: "Make an HTML page that explains the difference between ChatGPT, Claude and Gemini to someone who has never used them." The left page was made without any skill, the right one with `/naruhodo` in front of the request. Both ran on a Claude Code with an empty CLAUDE.md, no memory and no settings, on Opus 5.5 with high effort.
+The image above shows the same topic on two pages Claude Code made from the same request: "Make an HTML page that explains the difference between ChatGPT, Claude and Gemini to someone who has never used them." The right one had `/naruhodo` in front of the request.
+
+Elsewhere on the same page, it does this:
+
+<p align="center">
+  <img src="./assets/inside.en.png" alt="Parts of the page naruhodo made: a flow of how a chat works, a launch timeline, a real screenshot with numbered markers, and a price chart" width="900">
+</p>
 
 | | No skill | naruhodo |
 |---|---:|---:|
 | Diagrams and charts | 0 | 4 |
-| Real assets (official logos, product screenshots) | 0 | 5 |
-| Source links | 0 | 15 |
-| Characters of text | 2,356 | 1,830 |
-| Time to build | 1 min 57 s | 10 min 31 s |
+| Screenshots of the real services | 0 | 3 |
+| Links (sources and others) | 3 | 14 |
+| Words | 1,193 | 822 |
+| Time to build | 1 min 48 s | 14 min 28 s |
 
-naruhodo takes longer because it collects real assets and checks the rendered page. Diagrams were counted by eye.
+naruhodo takes longer because it collects real assets and checks the rendered page.
 
-Here are the parts of both pages that explain the same thing, how the three companies differ:
+<details>
+<summary>How these were made</summary>
 
-<p align="center">
-  <img src="./assets/same-topic.png" alt="The same topic on both pages. Left: text cards. Right: a timeline of the companies and a chart of users." width="720">
-</p>
+Both ran on Claude Code without any personal CLAUDE.md, memory or settings, on Opus 5.5 with high effort (December 12, 2026). Results vary from run to run. The naruhodo page is the one we picked out of four runs; the no-skill page is the first run as is. Diagrams were counted by eye.
+
+</details>
 
 ## What naruhodo makes the agent do
 
