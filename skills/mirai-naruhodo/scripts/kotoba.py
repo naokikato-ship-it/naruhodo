@@ -13,8 +13,9 @@
 出るのは疑いで、全部を直せという意味ではない。決まりと直し方は references/kotoba.md にある。
 「直す」は 0 件にし、「見る」は 1 件ずつ、直すか、残す理由を言えるようにする。
 
-見つける言い回しの多くと、目安の数（漢字 7 字、「の」3 つ、90 字、打ち消し 3 回と 4 回）は、
-natural-japanese（Copyright (c) 2026 coji、MIT License）の lint とチェックリストから選んだ。
+見つける言い回しの多くと、目安の数の一部（漢字 7 字、「の」3 つ、90 字、打ち消し 3 回と 4 回、同じ書き出し 3 つ）は、
+natural-japanese（Copyright (c) 2026 coji、MIT License）の lint、calques、チェックリスト、本文の例から選んだ。
+ほかの目安の数（括弧 25 字、見出しの形 3 つ、太字 8 か所 など）は、このスキルで決めた。
 ライセンスの全文は LICENSES/natural-japanese.txt にある。コードは、このスキルのために書いた。
 """
 import argparse, json, pathlib, re, sys
@@ -248,7 +249,7 @@ def inspect_blocks(blocks, bold=0):
                 add('see', 'nagai', '長い文（%d 字）。言いたいことが 2 つなら分ける' % len(re.sub(r'\s', '', s)), b, s[:28] + '…')
             for m in re.finditer(r'ではなく|じゃなく|だけでなく|のみならず|(?<!だけ)でなく', s):
                 neg_mid.append((b, cut(s, m.start(), m.end())))
-            if re.search(r'(?:ではない|ではありません|わけではない|わけではありません)。?$', s):
+            if re.search(r'(?:ではない|ではありません|じゃない|わけじゃない)(?:のです|んです|のだ)?。?$', s):
                 neg_end.append((b, s[-24:]))
         if b['tag'] in ('h1', 'h2'):
             if re.search(LABEL_HEAD, t):
@@ -259,7 +260,7 @@ def inspect_blocks(blocks, bold=0):
         ks = sorted(kanji, key=lambda k: -len(k))
         add('see', 'kanji', '漢字が 7 字以上続く語が %d 種類。制度や組織の名前は残し、ほかはひらがなを交えて開く' % len(ks), kanji[ks[0]], '／'.join(ks[:8]) + ('／ほか' if len(ks) > 8 else ''))
     if len(neg_mid) >= 3:
-        add('see', 'uchikeshi', '「〜ではなく」「〜でなく」「〜だけでなく」が %d 回。読む人がそう思っていそうな所だけに残す' % len(neg_mid), neg_mid[0][0], '／'.join(x[1] for x in neg_mid[:3]))
+        add('see', 'uchikeshi', '「〜ではなく」「〜でなく」「〜だけでなく」などが %d 回。読む人がそう思っていそうな所だけに残す' % len(neg_mid), neg_mid[0][0], '／'.join(x[1] for x in neg_mid[:3]))
     if len(neg_end) >= 4:
         add('see', 'uchikeshi_end', '「〜ではない。」で終わる文が %d 回。言いたい方だけを書けないか' % len(neg_end), neg_end[0][0], '／'.join(x[1] for x in neg_end[:3]))
     # 見出しの形がそろいすぎ／同じ書き出しが続く

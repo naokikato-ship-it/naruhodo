@@ -149,6 +149,6 @@ Mac や Linux で `python` が無いときは `python3`。
 
 [MIT](./LICENSE)。もとの naruhodo の著作権表示（Copyright (c) 2026 nobunosuke）は、LICENSE にそのまま残しています。`skills/mirai-naruhodo` のフォルダだけを配るときのために、同じ LICENSE をフォルダの中にも置いています。
 
-言葉の決まり（`references/kotoba.md`）は、[natural-japanese](https://github.com/coji/natural-japanese)（Copyright (c) 2026 coji、MIT License）の考え方と、いくつかの例を使っています。言葉の検査が見つける言い回しの多くと、目安の数も、natural-japanese の lint とチェックリストから選びました。ライセンスの全文は `skills/mirai-naruhodo/LICENSES/natural-japanese.txt` にあります。
+言葉の決まり（`references/kotoba.md`）は、[natural-japanese](https://github.com/coji/natural-japanese)（Copyright (c) 2026 coji、MIT License）の考え方と例を使っています。同じリポジトリの critical-thinking の決まりも、一部使っています。言葉の検査が見つける言い回しの多くと、目安の数の一部（漢字 7 字、「の」3 つ、90 字、打ち消し 3 回と 4 回、同じ書き出し 3 つ）も、natural-japanese の lint、calques、チェックリストから選びました。ライセンスの全文は `skills/mirai-naruhodo/LICENSES/natural-japanese.txt` にあります。
 
-図の形の決まりなど、このスキルで足した決まりもあります。どれがそうかは、`references/kotoba.md` の終わりに書いてあります。言葉の検査の道具のコードは、このスキルのために書いたものです。
+図の形の決まりなど、このスキルで足した決まりもあります。主なものは、`references/kotoba.md` の終わりに書いてあります。言葉の検査の道具のコードは、このスキルのために書いたものです。

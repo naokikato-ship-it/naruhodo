@@ -84,6 +84,6 @@ The original skill is kept unchanged in `skills/naruhodo`. Installed as a plugin
 
 [MIT](./LICENSE). The original copyright notice (Copyright (c) 2026 nobunosuke) is kept in LICENSE. A copy of the same LICENSE is placed inside `skills/mirai-naruhodo` for when that folder is distributed on its own.
 
-The wording rules (`references/kotoba.md`) use ideas and a few examples from [natural-japanese](https://github.com/coji/natural-japanese) (Copyright (c) 2026 coji, MIT License). Most of the phrases the text checker looks for, and its thresholds, were also chosen from natural-japanese's lint and checklist. Its license text is in `skills/mirai-naruhodo/LICENSES/natural-japanese.txt`.
+The wording rules (`references/kotoba.md`) use ideas and examples from [natural-japanese](https://github.com/coji/natural-japanese) (Copyright (c) 2026 coji, MIT License), and a few rules from critical-thinking in the same repository. Most of the phrases the text checker looks for, and some of its thresholds (7 kanji in a row, three の in a row, 90 characters per sentence, 3 and 4 negations, 3 items with the same opening), were also chosen from natural-japanese's lint, calques script and checklist. Its license text is in `skills/mirai-naruhodo/LICENSES/natural-japanese.txt`.
 
-Some rules, such as those on what the shape of a diagram implies, were added in this skill; the end of `references/kotoba.md` lists which. The code of the text checker was written for this skill.
+Some rules, such as those on what the shape of a diagram implies, were added in this skill; the end of `references/kotoba.md` lists the main ones. The code of the text checker was written for this skill.
