@@ -1,7 +1,7 @@
 {
   "name": "mirai-presentation",
   "description": "読んで分かってもらうためのページやスライドを、図解多めで、チームみらいの見た目で作るスキル（naruhodo をもとにした版）",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "skills": "./skills/",
   "author": { "name": "naokikato-ship-it" },
   "homepage": "https://github.com/naokikato-ship-it/naruhodo",

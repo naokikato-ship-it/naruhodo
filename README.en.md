@@ -48,14 +48,17 @@ Zip the `mirai-presentation` folder itself (so the zip contains `mirai-presentat
 
 ## Use
 
-The skill runs only when you name it.
+The skill runs on its own when a request is better shown in diagrams than in prose: an explainer page, a summary, presentation slides, "put this on one page".
 
 ```text
-/mirai-presentation Make a page that explains our new expense flow to the team
+Make something that explains our new expense flow to the team, easy to grasp at a glance
 ```
 
-- Use `/mirai-presentation:mirai-presentation` when installed as a plugin, and `$mirai-presentation` in Codex.
+- It stays out of the way for quick questions, text-first documents (minutes, emails), requests that name a file format (PowerPoint, Word, Excel), and app or site UI.
+- To make sure it is used, name it: `/mirai-presentation` in Claude Code (`/mirai-presentation:mirai-presentation` when installed as a plugin), `$mirai-presentation` in Codex, or "use mirai-presentation" in Claude.ai.
 - Add "as slides" to get a slide deck.
+
+Whether it runs is the model's call, based on the request. If it does not, ask again and name the skill.
 
 ## The checker
 

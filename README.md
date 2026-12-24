@@ -28,7 +28,7 @@
 | 細部 | 画面を見て直す | 決まりを書き出し、検査の道具で確かめる |
 | 言葉 | 決めていない | もとの資料に無いことを、字でも図の形でも足さない。飾りの言葉とたとえの語を、検査で見つける |
 | スライド | 無し | 1 枚ずつ検査できる |
-| 呼び方 | `/naruhodo` | `/mirai-presentation` |
+| 呼び方 | 名前を出したときだけ動く（`/naruhodo`） | 図で見せたほうが伝わる頼みなら、名前を出さなくても動く。名前を出せば、必ず使う（`/mirai-presentation`） |
 
 ## 入っているもの
 
@@ -95,15 +95,18 @@ Copy-Item -Recurse naruhodo\skills\mirai-presentation $HOME\.claude\skills\
 
 ## 使い方
 
-名前を出して頼んだときだけ動きます。
+図で見せたほうが伝わる頼みなら、名前を出さなくても動きます。
 
 ```text
-/mirai-presentation 新しい経費精算の流れを、チームに説明するページを作って
+新しい経費精算の流れを、チームに説明する資料を作って。ぱっと見で分かるようにしたい
 ```
 
-- プラグインで入れたときは `/mirai-presentation:mirai-presentation`
-- Codex では `$mirai-presentation`
+- 動く頼みの例：図解、説明ページ、まとめ資料、プレゼン資料、スライド、「1 枚にまとめて」
+- 動かない頼みの例：短い答えで足りる質問、議事録やメールのような文章が主役の文書、PowerPoint や Word のようにファイルの形式を指定した頼み、アプリやサイトの画面づくり
+- 必ず使いたいときは、名前を出します。Claude Code は `/mirai-presentation`（プラグインで入れたときは `/mirai-presentation:mirai-presentation`）、Codex は `$mirai-presentation`、Claude.ai は「mirai-presentation で」
 - スライドにしたいときは、「スライドの形で」と添えます
+
+自動で動くかどうかは、AI が頼みの中身から決めます。動かなかったときは、名前を出して頼み直します。
 
 Claude のアーティファクトが使える環境ではアーティファクトで、使えない環境では HTML 1 ファイルで作ります。
 

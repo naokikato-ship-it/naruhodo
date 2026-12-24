@@ -5,4 +5,4 @@ interface:
   default_prompt: "$mirai-presentation を使って、この内容を、読んで分かるページにして。"
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true
