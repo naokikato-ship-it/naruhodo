@@ -1,81 +1,140 @@
-<h1 align="center"><ruby>/naruhodo<rp>（</rp><rt>なるほど</rt><rp>）</rp></ruby></h1>
-
-<p align="center">
-  <img src="./assets/before-after.ja.png" alt="Claude Code に同じ依頼を送って作ったページの、同じ話をしている所。左のスキルなしは文章のカード、右の naruhodo は AI ごとに違う図" width="900">
-</p>
+<h1 align="center">mirai-naruhodo</h1>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
 [English](./README.en.md)
 
-AI に「〜を説明するページを作って」と頼むと、手順の説明や表が縦に並んだ、文章の多いページになりがちです。naruhodo は開いた瞬間に「なるほど」と分かる、図解が主役のページを作らせるスキルです。
+図解が主役のページを AI に作らせるスキル [naruhodo](https://github.com/nobunosuke/naruhodo)（nobunosuke さん作）を、チームみらいの見た目に合わせて作り直した版です。
 
-上の画像は Claude Code に同じ依頼「ChatGPT・Claude・Gemini の違いを、知らない人に説明するページを HTML で作って。」を送ってできた 2 つのページから、同じ話をしている所を切り出したものです。右は頭に `/naruhodo` を付けて送りました。
-
-同じページのほかの所では、こんなことをしています。
+- 作り方は、もとの naruhodo のまま使います
+- 色・書体・線・アイコンは、チームみらいのデザインシステムに合わせます
+- 改行・大きさ・位置・書体の細かい所は、決まりの文と、描画して調べる検査の道具で守ります
 
 <p align="center">
-  <img src="./assets/inside.ja.png" alt="naruhodo が作ったページの一部。実際の画面に番号と枠を付けた図、会社の年表、公式の値で作った料金表" width="900">
+  <img src="./assets/mirai-naruhodo-example.png" alt="作例：mirai-naruhodo の使い方を説明するページの冒頭。頼む、素材集め、図を作る、検査、直す、受け取る、の流れの図" width="820">
 </p>
 
-| | スキルなし | naruhodo |
-|---|---:|---:|
-| 図・グラフ | 0 | 5 |
-| 実際の画面のスクショ | 0 | 3 |
-| リンク（出典など） | 3 | 20 |
-| 文字数 | 3,270 | 3,121 |
-| 作るのにかかった時間 | 2 分 21 秒 | 16 分 27 秒 |
+作例：このスキルで作った、スキルの使い方のページの冒頭です。
 
-naruhodo は素材を集めて画面を確かめる分、時間が長くかかります。
+## もとの naruhodo と違う所
 
-<details>
-<summary>比べ方</summary>
+| | naruhodo | mirai-naruhodo |
+|---|---|---|
+| 作り方 | 図は毎回ゼロから作る。素材は本物を取りに行く。渡す前に画面を見る | 同じ |
+| 色 | 決めていない | ティール 1 色と、墨と灰 |
+| 書体 | 決めていない | Noto Sans JP。大きい数字は Poppins |
+| アイコン | 線画（Lucide など） | Phosphor の regular |
+| 細部 | 画面を見て直す | 決まりを書き出し、検査の道具で確かめる |
+| スライド | 無し | 1 枚ずつ検査できる |
+| 呼び方 | `/naruhodo` | `/mirai-naruhodo` |
 
-どちらも個人の CLAUDE.md・メモリ・設定を読ませない Claude Code で、モデルは Opus 5.5、エフォートは高です（2026 年 12 月 12 日）。仕上がりは毎回変わります。naruhodo は 4 回作らせた中から 1 つを選び、スキルなしは 1 回目をそのまま使いました。図・グラフの数は目で数えた値です。
+## 入っているもの
 
-</details>
+```text
+skills/mirai-naruhodo/
+  SKILL.md                    スキルの本文
+  references/mirai-design.md  みらいの見た目（色・書体・形・アイコン・ロゴ）
+  references/craft.md         細部の決まり（改行・大きさ・位置・書体）と、検査の使い方
+  references/slides.md        スライドの形で頼まれたとき
+  assets/mirai-base.css       色・書体・改行の既定（部品は入っていない）
+  scripts/check.py            検査の道具
+  scripts/inspect_page.js     検査の中身（ページの中で走る）
+  agents/openai.yaml          Codex 用の設定
+  LICENSE                     ライセンス（フォルダだけを配るときのため）
+skills/naruhodo/              もとの naruhodo（そのまま）
+tests/bad.html                わざと崩したページ（検査の道具の確かめ用）
+assets/                       README の画像（もとの naruhodo のものと、作例）
+```
 
-## naruhodo が AI にやらせること
-
-- 図は中身に合わせて毎回ゼロから描く。カードに文章を置くだけで済ませない
-- 文章は抑えて、補足はツールチップやトグルに入れる
-- 素材は本物を取りに行く。人なら写真、サービスなら実際の画面、ロゴは公式サイトから、数字は一次ソースから
-- 絵文字は使わない。アイコンは線画のものにする
-- 渡す前に実際の画面を見て、崩れや読みにくさを直す
-
-スキルの中身は [`skills/naruhodo/SKILL.md`](./skills/naruhodo/SKILL.md) の 20 行ほどです。
+党のロゴは入っていません。使うときは、公式のファイルを別に用意します。
 
 ## 入れ方
 
-### Claude Code のプラグイン
+検査の道具を使うには、Python 3.8 以上と、Chrome か Edge が要ります。ほかに入れるものはありません。
+
+### Claude Code（プラグイン）
 
 ```text
-/plugin marketplace add nobunosuke/naruhodo
-/plugin install naruhodo@naruhodo
+/plugin marketplace add naokikato-ship-it/naruhodo
+/plugin install mirai-naruhodo@mirai-naruhodo
 ```
 
-### npx skills add
+### Claude Code（フォルダを置く）
+
+リポジトリを取ってきて、`skills/mirai-naruhodo` をフォルダごと `~/.claude/skills/` に置きます。
 
 ```bash
-npx skills add nobunosuke/naruhodo
+git clone https://github.com/naokikato-ship-it/naruhodo.git
+
+# Mac・Linux
+mkdir -p ~/.claude/skills && cp -r naruhodo/skills/mirai-naruhodo ~/.claude/skills/
+
+# Windows（PowerShell）
+New-Item -ItemType Directory -Force $HOME\.claude\skills | Out-Null
+Copy-Item -Recurse naruhodo\skills\mirai-naruhodo $HOME\.claude\skills\
 ```
 
-Claude Code、Codex、Cursor など、スキルを読めるエージェントに入ります。
+プロジェクトの中だけで使うなら、置き先を、そのプロジェクトの `.claude/skills/` にします。
+
+### Codex
+
+同じフォルダを、`~/.agents/skills/` に置きます（前の版の Codex は `~/.codex/skills/` を読みます）。リポジトリの中だけで使うなら、そのリポジトリの `.agents/skills/` に置きます。
+
+検査の道具は、ブラウザを起動し、書体をネットから読み込みます。Codex の sandbox で止まるときは、承認して流すか、sandbox の外で流します。
 
 ### Claude.ai（Web・デスクトップアプリ）
 
-[naruhodo.zip](https://github.com/nobunosuke/naruhodo/releases/latest/download/naruhodo.zip) をダウンロードし、解凍せずに「設定」のスキルの画面からアップロードします。
+`mirai-naruhodo` のフォルダごと zip にして（zip を開くと `mirai-naruhodo/SKILL.md` がある形）、スキルをアップロードする画面から上げます。コード実行を有効にしておく必要があります。画面の場所は変わることがあるので、[公式のヘルプ](https://support.claude.com/en/articles/12512180-use-skills-in-claude)を見てください。
+
+検査の道具は Chrome か Edge が要るので、この環境では動かないことがあります。そのときは、決まりの文だけが効きます。
 
 ## 使い方
 
 名前を出して頼んだときだけ動きます。
 
 ```text
-/naruhodo 新しい経費精算の流れを、チームに説明するページを作って
+/mirai-naruhodo 新しい経費精算の流れを、チームに説明するページを作って
 ```
 
-プラグインで入れたときは `/naruhodo:naruhodo` で呼びます。Claude のアーティファクトが使える環境ではアーティファクトで、使えない環境では HTML 1 ファイルで作ります。
+- プラグインで入れたときは `/mirai-naruhodo:mirai-naruhodo`
+- Codex では `$mirai-naruhodo`
+- スライドにしたいときは、「スライドの形で」と添えます
+
+Claude のアーティファクトが使える環境ではアーティファクトで、使えない環境では HTML 1 ファイルで作ります。
+
+## 検査の道具だけを使う
+
+スキルを使わずに作ったページにも使えます。
+
+```bash
+python skills/mirai-naruhodo/scripts/check.py page.html
+python skills/mirai-naruhodo/scripts/check.py deck.html --frames "body > section" --widths 1920
+python skills/mirai-naruhodo/scripts/check.py page.html --reveal "[role=tooltip]"
+python skills/mirai-naruhodo/scripts/check.py page.html --palette none
+```
+
+Mac や Linux で `python` が無いときは `python3`。
+
+- PC 幅（1280px）とスマホ幅（390px）で描画して、次を調べます
+  - はみ出し、切れ、字の重なり
+  - 改行（最後の行が 1〜3 字、語や数字の途中での折れ、行の頭と終わりに置けない字）
+  - 並ぶ箱の上端・左端・高さ・間隔のずれ
+  - 字の大きさの種類と下限、実際に描かれた書体
+  - みらいの色にない色、字と地の色の差、グラデーション、角丸、影
+  - 絵文字、画像の読み込みと縦横比、スクリプトのエラー
+- 結果は「直す」と「見る」に分けて出ます。画面も撮ります
+- `--frames` を付けると、スライドを 1 枚ずつ調べて撮ります
+- `--reveal` を付けると、ツールチップのように隠れている所を、全部出した状態で調べます
+- `--palette none` を付けると、みらいの色と書体の決まりを当てません
+- `tests/bad.html` に当てると、どんな指摘が出るかが分かります
+
+## もとの naruhodo
+
+このリポジトリは [nobunosuke/naruhodo](https://github.com/nobunosuke/naruhodo) のフォークです。もとのスキルは `skills/naruhodo` にそのまま残してあります。色や書体を決めずに作りたいときは、そちらを使います。
+
+- プラグインで入れると一緒に入り、`/mirai-naruhodo:naruhodo` で呼べます
+- どんなスキルかは、本家の README にあります
 
 ## ライセンス
 
-[MIT](./LICENSE)
+[MIT](./LICENSE)。もとの naruhodo の著作権表示（Copyright (c) 2026 nobunosuke）は、LICENSE にそのまま残しています。`skills/mirai-naruhodo` のフォルダだけを配るときのために、同じ LICENSE をフォルダの中にも置いています。

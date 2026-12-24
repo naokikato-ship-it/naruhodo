@@ -1,0 +1,129 @@
+/* mirai-naruhodo の土台。ページの <style> の頭に、そのまま書き写して使う。
+   入っているのは、色・書体・改行の既定と、細部のための小さな道具だけ。
+   図や箱の部品は入っていない。中身に合わせて毎回作る。
+
+   <head> に次の 3 行も置く（書体の読み込み）。
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@600;700&display=swap">
+
+   <html lang="ja"> と <meta name="viewport" content="width=device-width, initial-scale=1"> も忘れない。 */
+
+:root {
+  /* 色：チームみらいのデザインシステムの値と名前のまま */
+  --tm-teal:       #30BCA7;  /* 塗りと線。字には使わない（白地で比 2.37） */
+  --tm-teal-hover: #089781;  /* 大きい字（白地で比 3.65） */
+  --tm-teal-deep:  #0F8472;  /* 小さい字、白い字を載せる地（白地で比 4.60） */
+  --tm-teal-soft:  #64D8C6;  /* 見出しの下の細い線、図の脇役 */
+  --tm-teal-200:   #BCECD3;  /* 淡い線、濃淡のいちばん薄い段 */
+  --tm-teal-100:   #E2F6F3;  /* ミントの地 */
+  --tm-yellow:     #F7F741;  /* 「ここを見る」の印だけ */
+  --tm-red:        #E63946;  /* 期限と警告だけ */
+  --tm-black:      #000000;  /* 枠の線、見出し */
+  --tm-ink:        #1F2937;  /* 本文の字、図で対になる側 */
+  --tm-gray-700:   #333333;  /* 補足の字 */
+  --tm-gray-600:   #4C4C4C;  /* 補足の字 */
+  --tm-gray-500:   #666666;  /* 補足の字（白地で比 5.74） */
+  --tm-gray-400:   #939393;  /* 大きい字だけ。小さい字には使わない（白地で比 3.07） */
+  --tm-gray-250:   #CCCCCC;  /* 区切りの線、目盛り */
+  --tm-gray-200:   #D9D9D9;  /* 区切りの線、目盛り */
+  --tm-gray-150:   #E5E5E5;  /* 控えめな枠、区切りの線 */
+  --tm-gray-100:   #F0F0F0;  /* 控えめな地 */
+  --tm-gray-50:    #F8F8F8;  /* 控えめな地 */
+  --tm-white:      #FFFFFF;
+
+  /* 書体：Noto Sans JP を先頭に置く（どの端末でも同じ字幅で描かれ、確かめた所と同じ所で折れる） */
+  --tm-font-jp:    "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  --tm-font-latin: "Poppins", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+  --tm-font-mono:  Consolas, Menlo, "Noto Sans JP", monospace;   /* コマンドとファイル名 */
+
+  /* 字の大きさ：この 6 段階と、大きい数字・その単位だけで組む（全部で 8 種類まで） */
+  --tm-size-h1:      clamp(28px, 3.6vw, 42px);
+  --tm-size-h2:      clamp(22px, 2.4vw, 28px);
+  --tm-size-h3:      18px;
+  --tm-size-body:    15px;
+  --tm-size-body-sm: 13px;
+  --tm-size-caption: 11px;   /* 出典と注記だけ */
+
+  /* 段落の幅の上限（字間を入れて、1 行が全角 40 字前後） */
+  --tm-measure: 42em;
+
+  /* 余白 */
+  --tm-space-1: 4px;   --tm-space-2: 8px;   --tm-space-3: 12px;  --tm-space-4: 16px;  --tm-space-5: 20px;
+  --tm-space-6: 24px;  --tm-space-8: 32px;  --tm-space-10: 40px; --tm-space-12: 48px; --tm-space-16: 64px;
+
+  /* 角丸（24px は大きい面だけ） */
+  --tm-radius-xs: 4px; --tm-radius-sm: 8px; --tm-radius-md: 12px; --tm-radius-lg: 24px; --tm-radius-pill: 9999px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--tm-white);
+  color: var(--tm-ink);
+  font-family: var(--tm-font-jp);
+  font-size: var(--tm-size-body);
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+  -webkit-font-smoothing: antialiased;
+  /* 改行の既定：行の頭と終わりに置けない字を守り、文節で折る
+     （文節で折るのは Chrome 系だけ。ほかのブラウザでは普通の折り返しになる） */
+  line-break: strict;
+  word-break: auto-phrase;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4 { margin: 0; color: var(--tm-black); font-weight: 700; text-wrap: balance; }
+h1 { font-size: var(--tm-size-h1); line-height: 1.4; letter-spacing: 0.06em; }
+h2 { font-size: var(--tm-size-h2); line-height: 1.4; letter-spacing: 0.04em; }
+h3 { font-size: var(--tm-size-h3); line-height: 1.6; }
+p, li, dd, figcaption { text-wrap: pretty; }
+p { margin: 0; }
+small { font-size: var(--tm-size-body-sm); line-height: 1.7; color: var(--tm-gray-500); }
+/* リンクの字。ミントや灰の地の上の小さい字では比が足りないので、墨の字に下線で示す */
+a { color: var(--tm-teal-deep); text-underline-offset: 0.2em; }
+img, svg, video { max-width: 100%; height: auto; }
+table { border-collapse: collapse; }
+button { font: inherit; letter-spacing: inherit; color: inherit; }
+summary { cursor: pointer; }
+code, pre, kbd, samp { font-family: var(--tm-font-mono); font-size: inherit; letter-spacing: 0; }
+:focus-visible { outline: 2px solid var(--tm-teal-deep); outline-offset: 2px; }
+
+/* ---- 細部のための道具 ---- */
+
+/* 途中で折れては困る短いかたまり（「令和10年度」「3千円」「（案）」など）。中では折れない。
+   箱より長いとはみ出すので、短いかたまりにだけ使う。
+   inline-block にはしない（前後で、行の頭に「。」が来る、行の終わりに「「」が残る、「、「」の間が空く） */
+.nb { white-space: nowrap; }
+
+/* 切ってよい所を自分で決める字（見出し、札、図の中の短い字）。
+   切ってよい所に <wbr> を置く。折れるのは、<wbr> の所と、句読点や括弧の後、空白の所だけになる */
+.phrase { word-break: keep-all; overflow-wrap: break-word; }
+
+/* 出典と注記 */
+.caption { font-size: var(--tm-size-caption); line-height: 1.6; color: var(--tm-gray-500); }
+
+/* 大きく見せる数字と日付。Poppins の数字は字ごとに幅が違うので、桁をそろえる列には使わない */
+.num { font-family: var(--tm-font-latin); font-weight: 700; letter-spacing: 0.04em; line-height: 1.2; }
+.num > .unit { font-size: 0.5em; margin-left: 0.15em; }
+
+/* 表やグラフの数字の列：右にそろえ、桁をそろえる（和文の書体のまま組む） */
+.tnum { font-variant-numeric: tabular-nums; text-align: right; }
+
+/* 字間を空けた字を中央に置くとき、最後の字の右に付く空きを打ち消す */
+.center-tracked { text-align: center; margin-right: -0.04em; }
+h1.center-tracked { margin-right: -0.06em; }
+
+/* 見出しの下の細い線 */
+.underline-teal { text-decoration: underline; text-decoration-color: var(--tm-teal-soft); text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
+
+/* 画面には出さず、読み上げにだけ渡す字 */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

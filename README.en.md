@@ -1,81 +1,78 @@
-<h1 align="center"><ruby>/naruhodo<rp> (</rp><rt>なるほど</rt><rp>)</rp></ruby></h1>
-
-<p align="center">
-  <img src="./assets/before-after.en.png" alt="The same topic on two pages Claude Code made from the same request. Left, no skill: cards full of text. Right, naruhodo: a Venn diagram." width="900">
-</p>
+<h1 align="center">mirai-naruhodo</h1>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
 [日本語](./README.md)
 
-Ask an AI to "make a page that explains X" and you usually get a long column of steps, tables and paragraphs. naruhodo is a skill that makes the agent build an explainer page where diagrams do the talking, so readers get it at a glance. *Naruhodo* is Japanese for "I see!"
+A fork of [naruhodo](https://github.com/nobunosuke/naruhodo) by nobunosuke, a skill that makes AI agents build diagram-first explainer pages. This version keeps the original method and adds two things:
 
-The image above shows the same topic on two pages Claude Code made from the same request: "Make an HTML page that explains the difference between ChatGPT, Claude and Gemini to someone who has never used them." The right one had `/naruhodo` in front of the request.
+- The look follows the Team Mirai design system: one teal hue with ink and grays, Noto Sans JP, Poppins for large numerals, Phosphor icons.
+- Fine details (line breaks in Japanese text, sizes, alignment, fonts) are written down as rules and checked by a script that renders the page.
 
-Elsewhere on the same page, it does this:
+The skill text and its references are written in Japanese.
 
 <p align="center">
-  <img src="./assets/inside.en.png" alt="Parts of the page naruhodo made: a flow of how a chat works, a launch timeline, a real screenshot with numbered markers, and a price chart" width="900">
+  <img src="./assets/mirai-naruhodo-example.png" alt="Example: the top of a page, made with this skill, that explains how to use it" width="820">
 </p>
 
-| | No skill | naruhodo |
-|---|---:|---:|
-| Diagrams and charts | 0 | 4 |
-| Screenshots of the real services | 0 | 3 |
-| Links (sources and others) | 3 | 14 |
-| Words | 1,193 | 822 |
-| Time to build | 1 min 48 s | 14 min 28 s |
-
-naruhodo takes longer because it collects real assets and checks the rendered page.
-
-<details>
-<summary>How these were made</summary>
-
-Both ran on Claude Code without any personal CLAUDE.md, memory or settings, on Opus 5.5 with high effort (December 12, 2026). Results vary from run to run. The naruhodo page is the one we picked out of four runs; the no-skill page is the first run as is. Diagrams were counted by eye.
-
-</details>
-
-## What naruhodo makes the agent do
-
-- Draw each diagram from scratch to fit the content, instead of dropping text into cards
-- Keep the text short and move details into tooltips and toggles
-- Fetch real assets: photos of people, screenshots of services, logos from official sites, numbers from primary sources
-- No emoji; line icons only
-- Look at the rendered page and fix what breaks before handing it over
-
-The whole skill is about 20 lines: [`skills/naruhodo/SKILL.md`](./skills/naruhodo/SKILL.md). It is written in Japanese and works for pages in any language.
+Example: the top of a page made with this skill, explaining how to use the skill itself.
 
 ## Install
+
+The checker needs Python 3.8+ and Chrome or Edge, and no other packages.
 
 ### Claude Code plugin
 
 ```text
-/plugin marketplace add nobunosuke/naruhodo
-/plugin install naruhodo@naruhodo
+/plugin marketplace add naokikato-ship-it/naruhodo
+/plugin install mirai-naruhodo@mirai-naruhodo
 ```
 
-### npx skills add
+### Claude Code, by folder
 
 ```bash
-npx skills add nobunosuke/naruhodo
+git clone https://github.com/naokikato-ship-it/naruhodo.git
+mkdir -p ~/.claude/skills && cp -r naruhodo/skills/mirai-naruhodo ~/.claude/skills/
 ```
 
-Works with Claude Code, Codex, Cursor and other agents that read skills.
+For one project only, copy it into that project's `.claude/skills/` instead.
 
-### Claude.ai (web and desktop app)
+### Codex
 
-Download [naruhodo.zip](https://github.com/nobunosuke/naruhodo/releases/latest/download/naruhodo.zip) and upload it, without unzipping, from the Skills section of Settings.
+Copy the same folder into `~/.agents/skills/` (older Codex versions read `~/.codex/skills/`), or into a repository's `.agents/skills/`. The checker launches a browser and loads web fonts; if the Codex sandbox blocks that, approve the command or run it outside the sandbox.
 
-## Usage
+### Claude.ai
 
-naruhodo only runs when you call it by name.
+Zip the `mirai-naruhodo` folder itself (so the zip contains `mirai-naruhodo/SKILL.md`) and upload it as a skill. Code execution must be enabled. See the [help article](https://support.claude.com/en/articles/12512180-use-skills-in-claude) for where the upload screen is. The checker may not run there, since it needs Chrome or Edge; the written rules still apply.
+
+## Use
+
+The skill runs only when you name it.
 
 ```text
-/naruhodo Make a page that explains our new expense flow to the team
+/mirai-naruhodo Make a page that explains our new expense flow to the team
 ```
 
-When installed as a plugin, call it as `/naruhodo:naruhodo`. It builds a Claude artifact where artifacts are available, and a single HTML file elsewhere.
+- Use `/mirai-naruhodo:mirai-naruhodo` when installed as a plugin, and `$mirai-naruhodo` in Codex.
+- Add "as slides" to get a slide deck.
+
+## The checker
+
+`scripts/check.py` renders a page at desktop and phone widths in headless Chrome or Edge, reports overflow, overlapping text, bad line breaks, misaligned boxes, font fallbacks, off-palette colors and low contrast, and takes screenshots. Findings are split into "fix" and "look".
+
+```bash
+python skills/mirai-naruhodo/scripts/check.py page.html
+python skills/mirai-naruhodo/scripts/check.py deck.html --frames "body > section" --widths 1920
+python skills/mirai-naruhodo/scripts/check.py page.html --reveal "[role=tooltip]"
+python skills/mirai-naruhodo/scripts/check.py page.html --palette none
+```
+
+Use `python3` where `python` is not available. `--frames` checks a deck slide by slide, `--reveal` shows hidden elements such as tooltips before checking, and `--palette none` turns off the Team Mirai color and font rules.
+
+## The original
+
+The original skill is kept unchanged in `skills/naruhodo`. Installed as a plugin, it is available as `/mirai-naruhodo:naruhodo`. See the [upstream README](https://github.com/nobunosuke/naruhodo) for what it does.
 
 ## License
 
-[MIT](./LICENSE)
+[MIT](./LICENSE). The original copyright notice (Copyright (c) 2026 nobunosuke) is kept in LICENSE. A copy of the same LICENSE is placed inside `skills/mirai-naruhodo` for when that folder is distributed on its own.

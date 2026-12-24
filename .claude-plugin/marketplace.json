@@ -1,18 +1,18 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "naruhodo",
-  "description": "Claude Code marketplace for naruhodo",
-  "owner": { "name": "nobunosuke" },
+  "name": "mirai-naruhodo",
+  "description": "Claude Code marketplace for mirai-naruhodo",
+  "owner": { "name": "naokikato-ship-it" },
   "plugins": [
     {
-      "name": "naruhodo",
-      "description": "読んで分かってもらうためのページを、文章少なめ・図解多めで作るスキル",
-      "version": "1.0.0",
-      "author": { "name": "nobunosuke" },
+      "name": "mirai-naruhodo",
+      "description": "読んで分かってもらうためのページを、図解多めで、チームみらいの見た目で作るスキル（naruhodo をもとにした版）",
+      "version": "0.1.0",
+      "author": { "name": "naokikato-ship-it" },
       "source": "./",
       "category": "productivity",
-      "homepage": "https://github.com/nobunosuke/naruhodo",
-      "repository": "https://github.com/nobunosuke/naruhodo",
+      "homepage": "https://github.com/naokikato-ship-it/naruhodo",
+      "repository": "https://github.com/naokikato-ship-it/naruhodo",
       "license": "MIT"
     }
   ]

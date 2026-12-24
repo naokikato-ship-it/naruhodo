@@ -1,0 +1,83 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>わざと崩したページ（検査の道具の確かめ用）</title>
+<style>
+  body{margin:0;padding:24px;font-family:"NoSuchFontAnywhere",sans-serif;font-size:15px;line-height:1.8;color:#1F2937;background:#fff}
+  h2{font-size:26px;line-height:1.3;width:330px;margin:0 0 16px}
+  .row{display:flex;gap:12px;align-items:flex-start;margin:0 0 24px}
+  .card{border:1px solid #000;border-radius:8px;padding:12px;width:180px}
+  .card.low{margin-top:3px}
+  .card.tall{padding-bottom:14px}
+  .fixed{width:120px;height:26px;border:1px solid #000;white-space:nowrap}
+  .clip{width:120px;height:24px;overflow:hidden;border:1px solid #000;white-space:nowrap}
+  .narrow{width:118px;border:1px solid #000;padding:8px}
+  .over{position:relative;height:40px}
+  .over p{position:absolute;left:0;top:0;margin:0}
+  .over p + p{left:30px;top:6px}
+  .blue{color:#2563EB}
+  .purple{background:#7C3AED;color:#fff;padding:4px 8px;display:inline-block}
+  .faint{color:#B1B1B1}
+  .weak{color:#089781}
+  .tiny{font-size:9px}
+  .mid{font-size:12px}
+  .grad{background:linear-gradient(90deg,#30BCA7,#64D8C6);padding:8px;width:200px}
+  .round{border:1px solid #000;border-radius:20px;padding:12px;width:200px}
+  .shadow{border:1px solid #E5E5E5;border-radius:8px;padding:12px;width:200px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+  .stack{display:flex;flex-direction:column;gap:8px;width:300px}
+  .stack p{margin:0}
+  .stack p.off{margin-left:2px}
+  .src{width:200px;font-size:11px;color:#666}
+  .tip{display:none;font-size:9px;color:#2563EB}
+  table{border-collapse:collapse} td,th{border:1px solid #ccc;padding:4px 8px}
+</style>
+</head>
+<body>
+<h2>申請の手続きは、手間を減らす</h2>
+
+<div class="row">
+  <div class="card">そろっている箱</div>
+  <div class="card low">3px 下がった箱</div>
+  <div class="card tall">2px 高い箱</div>
+</div>
+
+<div class="fixed">箱より長い字がそのまま外に出ている</div>
+<div class="clip">箱より長い字が途中で切れている</div>
+
+<div class="narrow">受付は令和10年度から段階的に</div>
+<div class="narrow">新しいガイドラインを定める</div>
+
+<div class="over"><p>重なっている字その1</p><p>重なっている字その2</p></div>
+
+<p class="blue">みらいの色にない青の字</p>
+<p><span class="purple">紫の札</span></p>
+<p class="faint">地との差が小さい灰色の字</p>
+<p class="weak">小さい字に使った、大きい字用のティール</p>
+<p class="tiny">小さすぎる字</p>
+<p class="mid">段階にない 12px の字</p>
+<p>絵文字が入っている 🎉 文</p>
+<div class="grad">グラデーションの面</div>
+<div class="round">角丸が大きい箱</div>
+<div class="shadow">影の付いた箱</div>
+
+<div class="stack">
+  <p>縦に並ぶ段落その1</p>
+  <p class="off">2px 右にずれた段落</p>
+  <p>縦に並ぶ段落その3</p>
+</div>
+
+<table>
+  <tr><th>項目</th><th>値</th></tr>
+  <tr><td>あ</td><td>1,200</td></tr>
+  <tr><td>い</td><td>35</td></tr>
+  <tr><td>う</td><td>4,810</td></tr>
+</table>
+
+<p>全角の数字 １２３ と半角の数字 456 が混ざる。50％ と 50% も。</p>
+<p class="src">出典：https://www.example.com/reports/2026/annual-summary-of-something.html</p>
+<p>ツールチップの付いた語<span class="tip" role="tooltip">隠れている、小さくて青い字（--reveal "[role=tooltip]" を付けると出る）</span></p>
+<img src="no-such-image.png" width="120" height="60">
+<script>null.boom;</script>
+</body>
+</html>
