@@ -46,10 +46,9 @@ skills/mirai-naruhodo/
   agents/openai.yaml          Codex 用の設定
   LICENSE                     ライセンス（フォルダだけを配るときのため）
   LICENSES/                   もとにしたスキルのライセンス（natural-japanese）
-skills/naruhodo/              もとの naruhodo（そのまま）
 tests/bad.html                わざと崩したページ（検査の道具の確かめ用）
 tests/bad-kotoba.html         わざと言葉を崩したページ（言葉の検査の確かめ用）
-assets/                       README の画像（もとの naruhodo のものと、作例）
+assets/                       README の画像（作例）
 ```
 
 党のロゴは入っていません。使うときは、公式のファイルを別に用意します。
@@ -140,10 +139,7 @@ Mac や Linux で `python` が無いときは `python3`。
 
 ## もとの naruhodo
 
-このリポジトリは [nobunosuke/naruhodo](https://github.com/nobunosuke/naruhodo) のフォークです。もとのスキルは `skills/naruhodo` にそのまま残してあります。色や書体を決めずに作りたいときは、そちらを使います。
-
-- プラグインで入れると一緒に入り、`/mirai-naruhodo:naruhodo` で呼べます
-- どんなスキルかは、本家の README にあります
+このリポジトリは [nobunosuke/naruhodo](https://github.com/nobunosuke/naruhodo) のフォークです。もとのスキルは、このリポジトリには入っていません。色や書体を決めずに作りたいときは、本家のスキルを使います。入れ方と、どんなスキルかは、本家の README にあります。
 
 ## ライセンス
 

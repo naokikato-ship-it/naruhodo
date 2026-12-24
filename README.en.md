@@ -78,7 +78,7 @@ When a layout breakpoint lies between the tested widths and none of them is just
 
 ## The original
 
-The original skill is kept unchanged in `skills/naruhodo`. Installed as a plugin, it is available as `/mirai-naruhodo:naruhodo`. See the [upstream README](https://github.com/nobunosuke/naruhodo) for what it does.
+This repository is a fork of [nobunosuke/naruhodo](https://github.com/nobunosuke/naruhodo). The original skill is not included here. To build pages without a fixed look, use the original; see the [upstream README](https://github.com/nobunosuke/naruhodo) for how to install it and what it does.
 
 ## License
 
