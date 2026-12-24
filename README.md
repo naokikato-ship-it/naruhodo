@@ -46,7 +46,6 @@ skills/mirai-presentation/
   agents/openai.yaml          Codex 用の設定
   LICENSE                     ライセンス（フォルダだけを配るときのため）
   LICENSES/                   もとにしたスキルのライセンス（natural-japanese）
-mirai-presentation.zip        Claude.ai に登録するための zip（skills/mirai-presentation と同じ中身）
 tests/bad.html                わざと崩したページ（検査の道具の確かめ用）
 tests/bad-kotoba.html         わざと言葉を崩したページ（言葉の検査の確かめ用）
 assets/                       README の画像（作例）
@@ -90,7 +89,7 @@ Copy-Item -Recurse naruhodo\skills\mirai-presentation $HOME\.claude\skills\
 
 ### Claude.ai（Web・デスクトップアプリ）
 
-リポジトリにある [`mirai-presentation.zip`](./mirai-presentation.zip) を落として、スキルをアップロードする画面から上げます。zip の中身は、`skills/mirai-presentation` と同じです（zip を開くと `mirai-presentation/SKILL.md` がある形）。コード実行を有効にしておく必要があります。画面の場所は変わることがあるので、[公式のヘルプ](https://support.claude.com/en/articles/12512180-use-skills-in-claude)を見てください。
+`mirai-presentation` のフォルダごと zip にして（zip を開くと `mirai-presentation/SKILL.md` がある形）、スキルをアップロードする画面から上げます。コード実行を有効にしておく必要があります。画面の場所は変わることがあるので、[公式のヘルプ](https://support.claude.com/en/articles/12512180-use-skills-in-claude)を見てください。
 
 描画の検査は Chrome か Edge が要るので、この環境では動かないことがあります。そのときは、言葉の検査（kotoba.py）を単独で流し、細部は決まりの文を見て確かめます。
 

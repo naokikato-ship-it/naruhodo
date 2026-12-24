@@ -44,7 +44,7 @@ Copy the same folder into `~/.agents/skills/` (older Codex versions read `~/.cod
 
 ### Claude.ai
 
-Download [`mirai-presentation.zip`](./mirai-presentation.zip) from this repository and upload it as a skill. It holds the same files as `skills/mirai-presentation` (the zip contains `mirai-presentation/SKILL.md`). Code execution must be enabled. See the [help article](https://support.claude.com/en/articles/12512180-use-skills-in-claude) for where the upload screen is. The rendering checker may not run there, since it needs Chrome or Edge. In that case, run the text checker on its own and follow the written rules for the rest.
+Zip the `mirai-presentation` folder itself (so the zip contains `mirai-presentation/SKILL.md`) and upload it as a skill. Code execution must be enabled. See the [help article](https://support.claude.com/en/articles/12512180-use-skills-in-claude) for where the upload screen is. The rendering checker may not run there, since it needs Chrome or Edge. In that case, run the text checker on its own and follow the written rules for the rest.
 
 ## Use
 
