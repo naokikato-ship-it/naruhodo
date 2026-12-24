@@ -4,10 +4,11 @@
 
 [日本語](./README.md)
 
-A fork of [naruhodo](https://github.com/nobunosuke/naruhodo) by nobunosuke, a skill that makes AI agents build diagram-first explainer pages. This version keeps the original method and adds two things:
+A fork of [naruhodo](https://github.com/nobunosuke/naruhodo) by nobunosuke, a skill that makes AI agents build diagram-first explainer pages. This version keeps the original method and adds three things:
 
 - The look follows the Team Mirai design system: one teal hue with ink and grays, Noto Sans JP, Poppins for large numerals, Phosphor icons.
 - Fine details (line breaks in Japanese text, sizes, alignment, fonts) are written down as rules and checked by a script that renders the page.
+- Wording (titles, headings, text inside diagrams) follows written rules and a text checker. The rules are adapted from [natural-japanese](https://github.com/coji/natural-japanese) by coji, a skill for natural business Japanese.
 
 The skill text and its references are written in Japanese.
 
@@ -19,7 +20,7 @@ Example: the top of a page made with this skill, explaining how to use the skill
 
 ## Install
 
-The checker needs Python 3.8+ and Chrome or Edge, and no other packages.
+The rendering checker (`check.py`) needs Python 3.8+ and Chrome or Edge. The text checker (`kotoba.py`) needs only Python. No other packages.
 
 ### Claude Code plugin
 
@@ -43,7 +44,7 @@ Copy the same folder into `~/.agents/skills/` (older Codex versions read `~/.cod
 
 ### Claude.ai
 
-Zip the `mirai-naruhodo` folder itself (so the zip contains `mirai-naruhodo/SKILL.md`) and upload it as a skill. Code execution must be enabled. See the [help article](https://support.claude.com/en/articles/12512180-use-skills-in-claude) for where the upload screen is. The checker may not run there, since it needs Chrome or Edge; the written rules still apply.
+Zip the `mirai-naruhodo` folder itself (so the zip contains `mirai-naruhodo/SKILL.md`) and upload it as a skill. Code execution must be enabled. See the [help article](https://support.claude.com/en/articles/12512180-use-skills-in-claude) for where the upload screen is. The rendering checker may not run there, since it needs Chrome or Edge. In that case, run the text checker on its own and follow the written rules for the rest.
 
 ## Use
 
@@ -65,9 +66,15 @@ python skills/mirai-naruhodo/scripts/check.py page.html
 python skills/mirai-naruhodo/scripts/check.py deck.html --frames "body > section" --widths 1920
 python skills/mirai-naruhodo/scripts/check.py page.html --reveal "[role=tooltip]"
 python skills/mirai-naruhodo/scripts/check.py page.html --palette none
+python skills/mirai-naruhodo/scripts/kotoba.py page.html
+python skills/mirai-naruhodo/scripts/kotoba.py deck.html --heads
 ```
 
 Use `python3` where `python` is not available. `--frames` checks a deck slide by slide, `--reveal` shows hidden elements such as tooltips before checking, and `--palette none` turns off the Team Mirai color and font rules.
+
+`scripts/kotoba.py` pulls the text out of a page and flags wording to look at again: leftover placeholders, filler words, translated-sounding phrases, metaphor words, long runs of kanji. It needs only Python. `check.py` runs it at the end on the rendered page, so text written by scripts is included; run on its own, it reads only the text in the file. `--heads` prints only the titles and headings, to read a deck's titles in sequence.
+
+When a layout breakpoint lies between the tested widths and none of them is just above it, `check.py` prints the widths to add.
 
 ## The original
 
@@ -76,3 +83,7 @@ The original skill is kept unchanged in `skills/naruhodo`. Installed as a plugin
 ## License
 
 [MIT](./LICENSE). The original copyright notice (Copyright (c) 2026 nobunosuke) is kept in LICENSE. A copy of the same LICENSE is placed inside `skills/mirai-naruhodo` for when that folder is distributed on its own.
+
+The wording rules (`references/kotoba.md`) use ideas and a few examples from [natural-japanese](https://github.com/coji/natural-japanese) (Copyright (c) 2026 coji, MIT License). Most of the phrases the text checker looks for, and its thresholds, were also chosen from natural-japanese's lint and checklist. Its license text is in `skills/mirai-naruhodo/LICENSES/natural-japanese.txt`.
+
+Some rules, such as those on what the shape of a diagram implies, were added in this skill; the end of `references/kotoba.md` lists which. The code of the text checker was written for this skill.

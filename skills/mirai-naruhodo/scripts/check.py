@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""mirai-naruhodo の検査。作ったページを実際に描画して、細部を機械で見る。
+"""mirai-naruhodo の検査。作ったページを実際に描画して、細部を機械で見る。最後に、言葉の検査（kotoba.py）も流す。
 
   python check.py page.html                       PC 幅（1280）とスマホ幅（390）で検査し、画面を撮る
   python check.py deck.html --frames "body > section" --widths 1920        スライド（1枚ずつ）
@@ -9,6 +9,7 @@
 Mac や Linux で python が無いときは python3。
 
 要るもの：Python 3.8 以上と、Chrome か Edge（どちらも入っていなければ Chromium）。追加の導入は要らない。
+言葉の検査は、描画した後の字（スクリプトが書き出した字も入る）を調べる。ブラウザが無いときは、言葉の検査だけを流して終わる。
 出るもの：検査の結果（画面と report.txt・report.json）と、スクリーンショット（<出力フォルダ>/*.png）。
 「直す」が 0 件になるまで直し、「見る」は1件ずつ目で確かめる。スクリーンショットは全部見る。
 """
@@ -49,6 +50,9 @@ BOOT = r"""
   function done(v, extra){ var m = {__nh: 1, mode: mode, data: v}; if (extra) for (var k in extra) m[k] = extra[k]; try { parent.postMessage(m, '*'); } catch (e) {} }
   function docH(){ return Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0); }
   function go(top){ try { window.scrollTo({top: top, left: 0, behavior: 'instant'}); } catch (e) { window.scrollTo(0, top); } }
+  // 言葉の検査に渡す、描画した後の本文。スクリプトと、埋め込んだ画像のデータは外す
+  function domOf(){ try { var c = document.body.cloneNode(true); c.querySelectorAll('script,style,template,noscript').forEach(function(n){ n.remove(); });
+    c.querySelectorAll('[src^="data:"],[href^="data:"]').forEach(function(n){ n.removeAttribute('src'); n.removeAttribute('href'); }); return c.outerHTML; } catch (e) { return ''; } }
   window.addEventListener('load', async function(){
     try {
       if (document.fonts && document.fonts.ready) await document.fonts.ready;
@@ -61,7 +65,7 @@ BOOT = r"""
       if (mode === 'shot') { go(y); await sleep(150); done({ok: 1}); return; }
       if (document.fonts && document.fonts.ready) await document.fonts.ready;
       var rep = await window.__nhInspect(conf);
-      done(rep, {closedHeight: closedH});
+      done(rep, {closedHeight: closedH, dom: conf.dom ? domOf() : ''});
     } catch (e) { done({error: String((e && e.stack) || e)}); }
   });
 })();
@@ -112,7 +116,9 @@ def inspect_at(browser, profile, page_uri, out, w, vh):
         return {'error': 'ページから検査の結果が返らなかった（スクリプトが止まったか、読み込みが終わらなかった）'}
     msg = json.loads(htmllib.unescape(ms[-1]))
     data = msg.get('data') or {}
-    if isinstance(data, dict): data['closedHeight'] = msg.get('closedHeight')
+    if isinstance(data, dict):
+        data['closedHeight'] = msg.get('closedHeight')
+        if msg.get('dom'): data['dom'] = msg['dom']
     return data
 
 
@@ -128,7 +134,26 @@ def shot(browser, profile, page_uri, out, name, w, h, y, dsf, opened):
 LEVEL = {'fix': '直す', 'see': '見る'}
 
 
-def text_report(page, results, shots):
+def width_hint(src, widths):
+    """CSS の切り替えの幅のうち、見た幅のどれとも離れているものを知らせる。
+
+    横に並べる組みは、切り替えの幅のすぐ上でいちばん窮屈になる。そこを見ていないと、崩れを見落とす。
+    """
+    try: css = src.read_text(encoding='utf-8', errors='replace')
+    except OSError: return ''
+    if not widths or len(widths) < 2: return ''
+    lo, hi = min(widths), max(widths)
+    edges = set()
+    for kind, v in re.findall(r'@media[^{]*?\b(max|min)-width\s*:\s*(\d+)px', css):
+        n = int(v) + (1 if kind == 'max' else 0)      # 広い側の組みが始まる幅
+        if lo < n < hi and not any(n <= w <= n + 60 for w in widths): edges.add(n)
+    if not edges: return ''
+    es = sorted(edges, reverse=True)
+    return ('切り替えの幅の近くを見ていない（%s）。広い側の組みは、切り替えのすぐ上の幅でいちばん窮屈になる。\n'
+            '  次の幅でも流す：--widths %s' % ('、'.join('%dpx から' % e for e in es), ','.join(str(x) for x in sorted(set(widths) | set(es), reverse=True))))
+
+
+def text_report(page, results, shots, words=None):
     L = ['mirai-naruhodo 検査  %s' % page]
     total_fix = total_see = 0
     for w, rep in results:
@@ -170,6 +195,12 @@ def text_report(page, results, shots):
             inp = [c for c in ch if c.get('mirai')]; outp = [c for c in ch if not c.get('mirai')]
             L.append('  色（パレットの中）' + ('／'.join('%s %s・%d' % (c.get('role') or c['family'], c['hex'], c['uses']) for c in inp[:10]) or 'なし'))
             L.append('  色（パレットの外）' + ('／'.join('%s系 %s・%s・%d' % (c['family'], c['hex'], c['kinds'], c['uses']) for c in outp[:10]) or 'なし'))
+    if words is not None:
+        import kotoba
+        wl, wf, ws = kotoba.report_lines(words)
+        L.append('')
+        L += wl
+        total_fix += wf; total_see += ws
     L.append('')
     L.append('合計  直す %d 件・見る %d 件' % (total_fix, total_see))
     if shots:
@@ -192,6 +223,7 @@ def main():
     ap.add_argument('--shots-closed', action='store_true', help='開閉する欄（details）を閉じたまま撮る（既定は全部開いて撮る。検査は必ず開いて行う）')
     ap.add_argument('--add-css', default='', help='検査のときだけ足す CSS（例：全スライドを縦に並べる）')
     ap.add_argument('--reveal', default='', help='ふだん隠れている要素のセレクタ（例："[role=tooltip]"）。全部を本文の流れに出した状態で検査して撮る')
+    ap.add_argument('--no-kotoba', action='store_true', help='言葉の検査（kotoba.py）を流さない')
     ap.add_argument('--browser', help='Chrome か Edge の実行ファイル')
     ap.add_argument('--strict', action='store_true', help='「直す」が1件でもあれば終了コード 1')
     a = ap.parse_args()
@@ -200,9 +232,19 @@ def main():
 
     src = pathlib.Path(a.page).resolve()
     if not src.is_file(): sys.exit('ファイルが無い：%s' % src)
+    kotoba = None
+    if not a.no_kotoba:
+        try:
+            sys.path.insert(0, str(HERE))
+            import kotoba
+        except Exception as e:      # 言葉の検査が読み込めなくても、描画の検査は流す
+            print('言葉の検査は流せなかった：%s' % e)
     browser = find_browser(a.browser)
     if not browser:
-        sys.exit('Chrome か Edge が見つからない。--browser で実行ファイルを渡すか、環境変数 NH_BROWSER に入れる。\n'
+        if kotoba:      # ブラウザが無くても、言葉の検査は流せる
+            try: print('\n'.join(kotoba.report_lines(kotoba.inspect_file(src))[0]) + '\n')
+            except Exception as e: print('言葉の検査は流せなかった：%s' % e)
+        sys.exit('描画の検査は流せなかった。Chrome か Edge が見つからない。--browser で実行ファイルを渡すか、環境変数 NH_BROWSER に入れる。\n'
                  'どちらも使えない環境では、ブラウザを操作できる道具でページを開き、scripts/inspect_page.js を流し込んで window.__nhInspect() の結果を読む。')
     out = pathlib.Path(a.out).resolve() if a.out else src.with_name(src.stem + '_check')
     out.mkdir(parents=True, exist_ok=True)
@@ -210,7 +252,7 @@ def main():
         if re.match(r'(pc|tab|sp)\d+_', old.name): old.unlink()      # 前の回にこの道具が撮ったものだけを消す
     widths = [int(x) for x in a.widths.split(',') if x.strip()]
     minf = a.min_font if a.min_font is not None else (24 if a.frames else 11)
-    conf = {'palette': a.palette, 'minFont': minf, 'frames': a.frames, 'orphan': a.orphan, 'cap': 12}
+    conf = {'palette': a.palette, 'minFont': minf, 'frames': a.frames, 'orphan': a.orphan, 'cap': 12, 'dom': bool(kotoba)}
     add_css = a.add_css
     if a.reveal:
         add_css += ' %s{display:block!important;visibility:visible!important;opacity:1!important;position:static!important;transform:none!important;max-width:none!important}' % a.reveal
@@ -221,7 +263,10 @@ def main():
         uri = tmp.as_uri()
         for w in widths:
             vh = 900 if w >= 600 else 780
-            rep = inspect_at(browser, profile, uri, out, w, vh)
+            try:
+                rep = inspect_at(browser, profile, uri, out, w, vh)
+            except subprocess.TimeoutExpired:      # 描画が終わらなくても、ほかの幅と言葉の検査は続ける
+                rep = {'error': '描画が時間内に終わらなかった'}
             results.append((w, rep))
             if a.no_shots or rep.get('error'): continue
             tag = 'pc' if w >= 900 else ('tab' if w >= 600 else 'sp')
@@ -243,9 +288,24 @@ def main():
     finally:
         tmp.unlink(missing_ok=True)
         shutil.rmtree(profile, ignore_errors=True)
-    txt, nfix, nsee = text_report(src.name, results, shots)
+    words = None
+    dom = ''
+    for _, r in results:      # 描画した後の本文は、最初に取れたものを使う。結果の控えには残さない
+        if isinstance(r, dict):
+            d = r.pop('dom', '')
+            dom = dom or d
+    if kotoba:
+        try:
+            words = kotoba.inspect_html(dom, rendered=True) if dom else kotoba.inspect_file(src)
+        except Exception as e:      # 言葉の検査が止まっても、描画の検査の結果は出す
+            print('言葉の検査は流せなかった：%s' % e)
+    txt, nfix, nsee = text_report(src.name, results, shots, words)
+    hint = width_hint(src, widths)
+    if hint: txt += '\n' + hint
     (out / 'report.txt').write_text(txt + '\n', encoding='utf-8', newline='\n')
-    (out / 'report.json').write_text(json.dumps([{'width': w, 'report': r} for w, r in results], ensure_ascii=False, indent=1), encoding='utf-8', newline='\n')
+    dump = [{'width': w, 'report': r} for w, r in results]
+    if words is not None: dump.append({'kotoba': {'findings': words['findings'], 'stats': words['stats']}})
+    (out / 'report.json').write_text(json.dumps(dump, ensure_ascii=False, indent=1), encoding='utf-8', newline='\n')
     print(txt)
     print('結果の控え：%s' % (out / 'report.txt'))
     if a.strict and nfix: sys.exit(1)

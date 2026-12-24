@@ -9,6 +9,7 @@
 - 作り方は、もとの naruhodo のまま使います
 - 色・書体・線・アイコンは、チームみらいのデザインシステムに合わせます
 - 改行・大きさ・位置・書体の細かい所は、決まりの文と、描画して調べる検査の道具で守ります
+- 題、見出し、図の中の字は、言葉の決まりと、言葉の検査で守ります。もとにしたのは、仕事の日本語のためのスキル [natural-japanese](https://github.com/coji/natural-japanese)（coji さん作）です
 
 <p align="center">
   <img src="./assets/mirai-naruhodo-example.png" alt="作例：mirai-naruhodo の使い方を説明するページの冒頭。頼む、素材集め、図を作る、検査、直す、受け取る、の流れの図" width="820">
@@ -25,6 +26,7 @@
 | 書体 | 決めていない | Noto Sans JP。大きい数字は Poppins |
 | アイコン | 線画（Lucide など） | Phosphor の regular |
 | 細部 | 画面を見て直す | 決まりを書き出し、検査の道具で確かめる |
+| 言葉 | 決めていない | もとの資料に無いことを、字でも図の形でも足さない。飾りの言葉とたとえの語を、検査で見つける |
 | スライド | 無し | 1 枚ずつ検査できる |
 | 呼び方 | `/naruhodo` | `/mirai-naruhodo` |
 
@@ -35,14 +37,18 @@ skills/mirai-naruhodo/
   SKILL.md                    スキルの本文
   references/mirai-design.md  みらいの見た目（色・書体・形・アイコン・ロゴ）
   references/craft.md         細部の決まり（改行・大きさ・位置・書体）と、検査の使い方
+  references/kotoba.md        言葉の決まり（題、見出し、図の中の字、文、数字、確かさ）
   references/slides.md        スライドの形で頼まれたとき
   assets/mirai-base.css       色・書体・改行の既定（部品は入っていない）
   scripts/check.py            検査の道具
   scripts/inspect_page.js     検査の中身（ページの中で走る）
+  scripts/kotoba.py           言葉の検査（ページの字を抜き出して調べる。単独なら Python だけで動く）
   agents/openai.yaml          Codex 用の設定
   LICENSE                     ライセンス（フォルダだけを配るときのため）
+  LICENSES/                   もとにしたスキルのライセンス（natural-japanese）
 skills/naruhodo/              もとの naruhodo（そのまま）
 tests/bad.html                わざと崩したページ（検査の道具の確かめ用）
+tests/bad-kotoba.html         わざと言葉を崩したページ（言葉の検査の確かめ用）
 assets/                       README の画像（もとの naruhodo のものと、作例）
 ```
 
@@ -50,7 +56,7 @@ assets/                       README の画像（もとの naruhodo のものと
 
 ## 入れ方
 
-検査の道具を使うには、Python 3.8 以上と、Chrome か Edge が要ります。ほかに入れるものはありません。
+描画の検査（check.py）には、Python 3.8 以上と、Chrome か Edge が要ります。言葉の検査（kotoba.py）は、Python だけで動きます。ほかに入れるものはありません。
 
 ### Claude Code（プラグイン）
 
@@ -86,7 +92,7 @@ Copy-Item -Recurse naruhodo\skills\mirai-naruhodo $HOME\.claude\skills\
 
 `mirai-naruhodo` のフォルダごと zip にして（zip を開くと `mirai-naruhodo/SKILL.md` がある形）、スキルをアップロードする画面から上げます。コード実行を有効にしておく必要があります。画面の場所は変わることがあるので、[公式のヘルプ](https://support.claude.com/en/articles/12512180-use-skills-in-claude)を見てください。
 
-検査の道具は Chrome か Edge が要るので、この環境では動かないことがあります。そのときは、決まりの文だけが効きます。
+描画の検査は Chrome か Edge が要るので、この環境では動かないことがあります。そのときは、言葉の検査（kotoba.py）を単独で流し、細部は決まりの文を見て確かめます。
 
 ## 使い方
 
@@ -111,6 +117,8 @@ python skills/mirai-naruhodo/scripts/check.py page.html
 python skills/mirai-naruhodo/scripts/check.py deck.html --frames "body > section" --widths 1920
 python skills/mirai-naruhodo/scripts/check.py page.html --reveal "[role=tooltip]"
 python skills/mirai-naruhodo/scripts/check.py page.html --palette none
+python skills/mirai-naruhodo/scripts/kotoba.py page.html                 # 言葉の検査だけ（ブラウザは要らない）
+python skills/mirai-naruhodo/scripts/kotoba.py deck.html --heads         # 題と見出しだけを抜き出す
 ```
 
 Mac や Linux で `python` が無いときは `python3`。
@@ -126,7 +134,9 @@ Mac や Linux で `python` が無いときは `python3`。
 - `--frames` を付けると、スライドを 1 枚ずつ調べて撮ります
 - `--reveal` を付けると、ツールチップのように隠れている所を、全部出した状態で調べます
 - `--palette none` を付けると、みらいの色と書体の決まりを当てません
-- `tests/bad.html` に当てると、どんな指摘が出るかが分かります
+- 最後に、言葉の検査も流れます。描画した後の字を調べるので、スクリプトが書き出した字も入ります。`kotoba.py` を単独で流すと、ファイルに書かれた字だけを調べます
+- 1 列に切り替える幅のすぐ上を見ていないときは、結果の終わりに、流す幅が出ます
+- `tests/bad.html` と `tests/bad-kotoba.html` に当てると、どんな指摘が出るかが分かります
 
 ## もとの naruhodo
 
@@ -138,3 +148,7 @@ Mac や Linux で `python` が無いときは `python3`。
 ## ライセンス
 
 [MIT](./LICENSE)。もとの naruhodo の著作権表示（Copyright (c) 2026 nobunosuke）は、LICENSE にそのまま残しています。`skills/mirai-naruhodo` のフォルダだけを配るときのために、同じ LICENSE をフォルダの中にも置いています。
+
+言葉の決まり（`references/kotoba.md`）は、[natural-japanese](https://github.com/coji/natural-japanese)（Copyright (c) 2026 coji、MIT License）の考え方と、いくつかの例を使っています。言葉の検査が見つける言い回しの多くと、目安の数も、natural-japanese の lint とチェックリストから選びました。ライセンスの全文は `skills/mirai-naruhodo/LICENSES/natural-japanese.txt` にあります。
+
+図の形の決まりなど、このスキルで足した決まりもあります。どれがそうかは、`references/kotoba.md` の終わりに書いてあります。言葉の検査の道具のコードは、このスキルのために書いたものです。
