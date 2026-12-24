@@ -1,4 +1,4 @@
-<h1 align="center">mirai-naruhodo</h1>
+<h1 align="center">mirai-presentation</h1>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
@@ -13,7 +13,7 @@ A fork of [naruhodo](https://github.com/nobunosuke/naruhodo) by nobunosuke, a sk
 The skill text and its references are written in Japanese.
 
 <p align="center">
-  <img src="./assets/mirai-naruhodo-example.png" alt="Example: the top of a page, made with this skill, that explains how to use it" width="820">
+  <img src="./assets/mirai-presentation-example.png" alt="Example: the top of a page, made with this skill, that explains how to use it" width="820">
 </p>
 
 Example: the top of a page made with this skill, explaining how to use the skill itself.
@@ -26,14 +26,14 @@ The rendering checker (`check.py`) needs Python 3.8+ and Chrome or Edge. The tex
 
 ```text
 /plugin marketplace add naokikato-ship-it/naruhodo
-/plugin install mirai-naruhodo@mirai-naruhodo
+/plugin install mirai-presentation@mirai-presentation
 ```
 
 ### Claude Code, by folder
 
 ```bash
 git clone https://github.com/naokikato-ship-it/naruhodo.git
-mkdir -p ~/.claude/skills && cp -r naruhodo/skills/mirai-naruhodo ~/.claude/skills/
+mkdir -p ~/.claude/skills && cp -r naruhodo/skills/mirai-presentation ~/.claude/skills/
 ```
 
 For one project only, copy it into that project's `.claude/skills/` instead.
@@ -44,17 +44,17 @@ Copy the same folder into `~/.agents/skills/` (older Codex versions read `~/.cod
 
 ### Claude.ai
 
-Zip the `mirai-naruhodo` folder itself (so the zip contains `mirai-naruhodo/SKILL.md`) and upload it as a skill. Code execution must be enabled. See the [help article](https://support.claude.com/en/articles/12512180-use-skills-in-claude) for where the upload screen is. The rendering checker may not run there, since it needs Chrome or Edge. In that case, run the text checker on its own and follow the written rules for the rest.
+Zip the `mirai-presentation` folder itself (so the zip contains `mirai-presentation/SKILL.md`) and upload it as a skill. Code execution must be enabled. See the [help article](https://support.claude.com/en/articles/12512180-use-skills-in-claude) for where the upload screen is. The rendering checker may not run there, since it needs Chrome or Edge. In that case, run the text checker on its own and follow the written rules for the rest.
 
 ## Use
 
 The skill runs only when you name it.
 
 ```text
-/mirai-naruhodo Make a page that explains our new expense flow to the team
+/mirai-presentation Make a page that explains our new expense flow to the team
 ```
 
-- Use `/mirai-naruhodo:mirai-naruhodo` when installed as a plugin, and `$mirai-naruhodo` in Codex.
+- Use `/mirai-presentation:mirai-presentation` when installed as a plugin, and `$mirai-presentation` in Codex.
 - Add "as slides" to get a slide deck.
 
 ## The checker
@@ -62,12 +62,12 @@ The skill runs only when you name it.
 `scripts/check.py` renders a page at desktop and phone widths in headless Chrome or Edge, reports overflow, overlapping text, bad line breaks, misaligned boxes, font fallbacks, off-palette colors and low contrast, and takes screenshots. Findings are split into "fix" and "look".
 
 ```bash
-python skills/mirai-naruhodo/scripts/check.py page.html
-python skills/mirai-naruhodo/scripts/check.py deck.html --frames "body > section" --widths 1920
-python skills/mirai-naruhodo/scripts/check.py page.html --reveal "[role=tooltip]"
-python skills/mirai-naruhodo/scripts/check.py page.html --palette none
-python skills/mirai-naruhodo/scripts/kotoba.py page.html
-python skills/mirai-naruhodo/scripts/kotoba.py deck.html --heads
+python skills/mirai-presentation/scripts/check.py page.html
+python skills/mirai-presentation/scripts/check.py deck.html --frames "body > section" --widths 1920
+python skills/mirai-presentation/scripts/check.py page.html --reveal "[role=tooltip]"
+python skills/mirai-presentation/scripts/check.py page.html --palette none
+python skills/mirai-presentation/scripts/kotoba.py page.html
+python skills/mirai-presentation/scripts/kotoba.py deck.html --heads
 ```
 
 Use `python3` where `python` is not available. `--frames` checks a deck slide by slide, `--reveal` shows hidden elements such as tooltips before checking, and `--palette none` turns off the Team Mirai color and font rules.
@@ -80,10 +80,12 @@ When a layout breakpoint lies between the tested widths and none of them is just
 
 This repository is a fork of [nobunosuke/naruhodo](https://github.com/nobunosuke/naruhodo). The original skill is not included here. To build pages without a fixed look, use the original; see the [upstream README](https://github.com/nobunosuke/naruhodo) for how to install it and what it does.
 
+Up to version 0.2.0, this skill was named mirai-naruhodo.
+
 ## License
 
-[MIT](./LICENSE). The original copyright notice (Copyright (c) 2026 nobunosuke) is kept in LICENSE. A copy of the same LICENSE is placed inside `skills/mirai-naruhodo` for when that folder is distributed on its own.
+[MIT](./LICENSE). The original copyright notice (Copyright (c) 2026 nobunosuke) is kept in LICENSE. A copy of the same LICENSE is placed inside `skills/mirai-presentation` for when that folder is distributed on its own.
 
-The wording rules (`references/kotoba.md`) use ideas and examples from [natural-japanese](https://github.com/coji/natural-japanese) (Copyright (c) 2026 coji, MIT License), and a few rules from critical-thinking in the same repository. Most of the phrases the text checker looks for, and some of its thresholds (7 kanji in a row, three の in a row, 90 characters per sentence, 3 and 4 negations, 3 items with the same opening), were also chosen from natural-japanese's lint, calques script and checklist. Its license text is in `skills/mirai-naruhodo/LICENSES/natural-japanese.txt`.
+The wording rules (`references/kotoba.md`) use ideas and examples from [natural-japanese](https://github.com/coji/natural-japanese) (Copyright (c) 2026 coji, MIT License), and a few rules from critical-thinking in the same repository. Most of the phrases the text checker looks for, and some of its thresholds (7 kanji in a row, three の in a row, 90 characters per sentence, 3 and 4 negations, 3 items with the same opening), were also chosen from natural-japanese's lint, calques script and checklist. Its license text is in `skills/mirai-presentation/LICENSES/natural-japanese.txt`.
 
 Some rules, such as those on what the shape of a diagram implies, were added in this skill; the end of `references/kotoba.md` lists the main ones. The code of the text checker was written for this skill.

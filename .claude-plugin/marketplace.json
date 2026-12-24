@@ -1,13 +1,13 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "mirai-naruhodo",
-  "description": "Claude Code marketplace for mirai-naruhodo",
+  "name": "mirai-presentation",
+  "description": "Claude Code marketplace for mirai-presentation",
   "owner": { "name": "naokikato-ship-it" },
   "plugins": [
     {
-      "name": "mirai-naruhodo",
-      "description": "読んで分かってもらうためのページを、図解多めで、チームみらいの見た目で作るスキル（naruhodo をもとにした版）",
-      "version": "0.2.0",
+      "name": "mirai-presentation",
+      "description": "読んで分かってもらうためのページやスライドを、図解多めで、チームみらいの見た目で作るスキル（naruhodo をもとにした版）",
+      "version": "0.3.0",
       "author": { "name": "naokikato-ship-it" },
       "source": "./",
       "category": "productivity",

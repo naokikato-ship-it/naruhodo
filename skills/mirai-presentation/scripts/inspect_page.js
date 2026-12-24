@@ -1,4 +1,4 @@
-/* mirai-naruhodo ページの中で走る検査。
+/* mirai-presentation ページの中で走る検査。
    依存なし。ブラウザでページを開いた状態で window.__nhInspect(conf) を呼ぶと、結果（JSON にできる値）を返す。
    check.py がこれを流し込んで使う。ブラウザを操作できる道具（開発者ツール、ブラウザ操作の MCP など）からも、そのまま流し込める。
    conf: { palette:'mirai'|'none', minFont:11, frames:'section' など（スライドのとき）, orphan:3, cap:12 } */

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""mirai-naruhodo の言葉の検査。ページの字を抜き出して、疑わしい言い回しを見つける。
+"""mirai-presentation の言葉の検査。ページの字を抜き出して、疑わしい言い回しを見つける。
 
   python kotoba.py page.html            字を抜き出して検査する
   python kotoba.py page.html --text     抜き出した字だけを出す（もとの資料との見比べに使う）
@@ -353,7 +353,7 @@ def main():
     if a.json:
         print(json.dumps({'findings': rep['findings'], 'stats': rep['stats']}, ensure_ascii=False, indent=1)); return
     L, nf, ns = report_lines(rep)
-    print('mirai-naruhodo 言葉の検査  %s\n' % src.name)
+    print('mirai-presentation 言葉の検査  %s\n' % src.name)
     print('\n'.join(L))
     if a.strict and nf: sys.exit(1)
 

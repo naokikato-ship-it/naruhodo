@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""mirai-naruhodo の検査。作ったページを実際に描画して、細部を機械で見る。最後に、言葉の検査（kotoba.py）も流す。
+"""mirai-presentation の検査。作ったページを実際に描画して、細部を機械で見る。最後に、言葉の検査（kotoba.py）も流す。
 
   python check.py page.html                       PC 幅（1280）とスマホ幅（390）で検査し、画面を撮る
   python check.py deck.html --frames "body > section" --widths 1920        スライド（1枚ずつ）
@@ -154,7 +154,7 @@ def width_hint(src, widths):
 
 
 def text_report(page, results, shots, words=None):
-    L = ['mirai-naruhodo 検査  %s' % page]
+    L = ['mirai-presentation 検査  %s' % page]
     total_fix = total_see = 0
     for w, rep in results:
         L.append('')

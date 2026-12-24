@@ -1,8 +1,0 @@
-interface:
-  display_name: "mirai-naruhodo"
-  short_description: "図解が主役の説明ページを、チームみらいの見た目で作る"
-  brand_color: "#30BCA7"
-  default_prompt: "$mirai-naruhodo を使って、この内容を、読んで分かるページにして。"
-
-policy:
-  allow_implicit_invocation: false

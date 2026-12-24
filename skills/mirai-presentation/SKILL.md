@@ -1,9 +1,9 @@
 ---
-name: mirai-naruhodo
-description: 説明・報告・調べたことのまとめなど、読んで分かってもらうためのページを、図解多めで、チームみらいの見た目で作る。利用者が mirai-naruhodo の名前を出して頼んだとき（「/mirai-naruhodo」「/mirai-naruhodo:mirai-naruhodo」「$mirai-naruhodo」「mirai-naruhodo で」など）だけ使う。CLAUDE.md・AGENTS.md・カスタム指示・ほかのスキルで mirai-naruhodo を使うよう書かれているときも、名前を出して頼まれたものとして扱う。名前を出さずにページや図解、まとめを頼まれただけでは使わない。もとの naruhodo とは別のスキルで、mirai-naruhodo と名指しされたときは、こちらを使う。
+name: mirai-presentation
+description: 説明・報告・調べたことのまとめなど、読んで分かってもらうためのページを、図解多めで、チームみらいの見た目で作る。スライドの形にもできる。利用者が mirai-presentation の名前を出して頼んだとき（「/mirai-presentation」「/mirai-presentation:mirai-presentation」「$mirai-presentation」「mirai-presentation で」など）だけ使う。CLAUDE.md・AGENTS.md・カスタム指示・ほかのスキルで mirai-presentation を使うよう書かれているときも、名前を出して頼まれたものとして扱う。名前を出さずにページや図解、スライド、まとめを頼まれただけでは使わない。
 license: MIT
 metadata:
-  short-description: 図解が主役の説明ページを、チームみらいの見た目で作る
+  short-description: 図解が主役の説明ページやスライドを、チームみらいの見た目で作る
 ---
 
 ゴールは、開いた瞬間に「いいじゃん」と思えて、しかも一瞬で「なるほど」と分かるページ。そのうえで、色と書体でチームみらいのページだと分かり、細かい所まで整っていること。
